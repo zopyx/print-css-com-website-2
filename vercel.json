@@ -3,33 +3,79 @@
     {
       "source": "/",
       "destination": "/de",
-      "has": [{"type": "host", "value": "print-css.de"}]
+      "has": [
+        {
+          "type": "host",
+          "value": "print-css.de"
+        }
+      ]
     },
     {
       "source": "/",
       "destination": "/en",
-      "has": [{"type": "host", "value": "(www\\.)?print-css\\.com"}]
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?print-css\\.com"
+        }
+      ]
     },
-    {"source": "/", "destination": "/en"}
+    {
+      "source": "/",
+      "destination": "/en"
+    }
   ],
   "redirects": [
-    {"source": "/index-en.html", "destination": "/en/", "permanent": true},
-    {"source": "/index-de.html", "destination": "/de/", "permanent": true},
-    {"source": "/index-de2.html", "destination": "/de/", "permanent": true}
+    {
+      "source": "/index-en.html",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/index-de.html",
+      "destination": "/de/",
+      "permanent": true
+    },
+    {
+      "source": "/index-de2.html",
+      "destination": "/de/",
+      "permanent": true
+    }
   ],
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        }
+      ]
+    },
+    {
       "source": "/en/(.*)",
       "headers": [
-        {"key": "Content-Language", "value": "en"},
-        {"key": "Link", "value": "<https://print-css.com/en/>; rel=\"canonical\""}
+        {
+          "key": "Content-Language",
+          "value": "en"
+        },
+        {
+          "key": "Link",
+          "value": "<https://print-css.com/en/>; rel=\"canonical\""
+        }
       ]
     },
     {
       "source": "/de/(.*)",
       "headers": [
-        {"key": "Content-Language", "value": "de"},
-        {"key": "Link", "value": "<https://print-css.de/de/>; rel=\"canonical\""}
+        {
+          "key": "Content-Language",
+          "value": "de"
+        },
+        {
+          "key": "Link",
+          "value": "<https://print-css.de/de/>; rel=\"canonical\""
+        }
       ]
     }
   ],
